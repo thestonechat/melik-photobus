@@ -2,7 +2,8 @@
 
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { Camera } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Camera, Pointer } from "lucide-react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Float, OrbitControls } from "@react-three/drei";
 import { COLORS } from "./busArt";
@@ -37,6 +38,7 @@ function FitCamera() {
 }
 
 function BusScene() {
+  const t = useTranslations("hero");
   const root = useRef<HTMLDivElement>(null);
   const visible = useSceneVisible(root);
   const [ceiling] = useState(detectQuality);
@@ -59,7 +61,7 @@ function BusScene() {
   const frameloop = !visible ? "never" : moving || doorMoving ? "always" : "demand";
 
   return (
-    <div ref={root} className="h-full w-full">
+    <div ref={root} className="relative h-full w-full">
       <Canvas
         flat
         dpr={qualityDpr(quality)}
@@ -93,6 +95,16 @@ function BusScene() {
           maxPolarAngle={Math.PI / 2.15}
         />
       </Canvas>
+
+      <p className="pointer-events-none absolute bottom-1 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border-2 border-ink bg-paper px-3.5 py-1.5 text-xs font-bold text-ink shadow-[3px_3px_0_0_var(--color-ink)] sm:text-sm">
+        <span className="relative flex h-4 w-4 items-center justify-center">
+          {!doorOpen && (
+            <span className="absolute inset-0 animate-ping rounded-full bg-primary motion-reduce:hidden" />
+          )}
+          <Pointer className="relative h-4 w-4" />
+        </span>
+        {t(doorOpen ? "busHintClose" : "busHintOpen")}
+      </p>
     </div>
   );
 }

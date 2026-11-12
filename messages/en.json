@@ -26,7 +26,9 @@
     "subtitle": "Photograph rolls up to weddings, birthdays, and office parties anywhere in Georgia. Step inside the booth — the camera's always ready.",
     "ctaBook": "Book Your Date",
     "ctaBus": "Meet the Bus",
-    "ctaPictures": "Been to one of our events? Find your photos"
+    "ctaPictures": "Been to one of our events? Find your photos",
+    "busHintOpen": "Tap the bus to peek inside",
+    "busHintClose": "Tap again to close it"
   },
   "about": {
     "eyebrow": "About the bus",

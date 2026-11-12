@@ -61,7 +61,7 @@ export async function Footer() {
               <BrandMark fg="var(--color-ink)" bg="var(--color-primary)" className="h-7 w-7" />
             </span>
             <span className="font-display text-xl font-bold tracking-tight text-paper">
-              Photo<span className="text-primary">graph</span>
+              Photograph
             </span>
           </a>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
