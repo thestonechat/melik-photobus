@@ -8,6 +8,10 @@ How the photo booth hands photos to the website. Any language works: it is plain
 
 Guests scan the QR code and land on `/p/<CODE>`, where the photos are already visible.
 
+Always call `https://www.photoevents.ge` (with `www`): the bare domain redirects, and a redirected `POST` loses its body.
+
+Photos live in a public Vercel Blob store. Each photo has a permanent URL that anyone holding it can open, so a session is exactly as private as its code and link.
+
 ## Authentication
 
 `POST /api/booth/sessions` requires:
@@ -23,7 +27,7 @@ The key is a secret for the booth software. Do not put it in a web page, a QR co
 List the photos you are about to upload, in the order guests should see them.
 
 ```sh
-curl -X POST "https://YOUR-SITE/api/booth/sessions" \
+curl -X POST "https://www.photoevents.ge/api/booth/sessions" \
   -H "Authorization: Bearer $BOOTH_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{ "files": [{ "contentType": "image/jpeg" }, { "contentType": "image/png" }] }'
@@ -34,7 +38,7 @@ Response, `201 Created`:
 ```json
 {
   "code": "7K2M9QXD",
-  "url": "https://YOUR-SITE/p/7K2M9QXD",
+  "url": "https://www.photoevents.ge/p/7K2M9QXD",
   "qrSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" ...</svg>",
   "expiresAt": "2026-11-05T18:15:00.000Z",
   "uploads": [
@@ -43,7 +47,7 @@ Response, `201 Created`:
       "url": "https://...",
       "headers": {
         "content-type": "image/jpeg",
-        "x-vercel-blob-access": "private"
+        "x-vercel-blob-access": "public"
       }
     },
     {
@@ -51,7 +55,7 @@ Response, `201 Created`:
       "url": "https://...",
       "headers": {
         "content-type": "image/png",
-        "x-vercel-blob-access": "private"
+        "x-vercel-blob-access": "public"
       }
     }
   ]
@@ -73,13 +77,13 @@ For each entry in `uploads`, send the raw image bytes (not multipart) using exac
 ```sh
 curl -X PUT "$UPLOAD_URL" \
   -H "content-type: image/jpeg" \
-  -H "x-vercel-blob-access: private" \
+  -H "x-vercel-blob-access: public" \
   --data-binary @photo.jpg
 ```
 
 Any `2xx` means the photo is stored. Do not depend on the response body.
 
-Each upload URL works for one photo, at one path. It only accepts the content type you declared, and only up to 15 MiB. A stored photo cannot be replaced.
+Each upload URL works for one photo, at one path, up to 15 MiB. A changed URL is rejected with `403`. A stored photo cannot be replaced: a second `PUT` to the same URL returns `400`.
 
 ## 3. Show the QR code
 
@@ -117,7 +121,7 @@ The `PUT` goes to the storage provider, not this site, and its error codes are n
 - **A retry that fails after a lost response:** if the first attempt reached storage but its response was lost, the retry is refused because photos cannot be overwritten. Before giving up, check what actually arrived:
 
   ```sh
-  curl "https://YOUR-SITE/api/photos/$CODE"
+  curl "https://www.photoevents.ge/api/photos/$CODE"
   ```
 
   This returns `{ "code": "...", "photos": ["..."] }`, or `404` with an empty list while nothing has arrived. If `photos` has one entry per file, the session is complete.

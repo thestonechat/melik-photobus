@@ -23,6 +23,9 @@ const CODE_PATTERN = /^[0-9A-HJKMNP-TV-Z]{8}$/;
 const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
 const UPLOAD_TTL_MS = 15 * 60 * 1000;
 
+// The store is public: a photo's URL is permanent and only as secret as its code.
+const BLOB_ACCESS = "public";
+
 export function isPhotoContentType(value: unknown): value is PhotoContentType {
   return typeof value === "string" && Object.hasOwn(PHOTO_EXTENSIONS, value);
 }
@@ -61,7 +64,7 @@ export async function createPhotoSession(contentTypes: PhotoContentType[]) {
       contentTypes.map(async (contentType, index) => {
         const { presignedUrl } = await presignUrl(token, {
           operation: "put",
-          access: "private",
+          access: BLOB_ACCESS,
           pathname: `sessions/${code}/${index + 1}.${PHOTO_EXTENSIONS[contentType]}`,
           allowedContentTypes: [contentType],
           maximumSizeInBytes: MAX_PHOTO_BYTES,
@@ -74,7 +77,7 @@ export async function createPhotoSession(contentTypes: PhotoContentType[]) {
           // Access is not part of the URL: the SDK's own put() sends it as a header.
           headers: {
             "content-type": contentType,
-            "x-vercel-blob-access": "private",
+            "x-vercel-blob-access": BLOB_ACCESS,
           },
         };
       }),
@@ -103,26 +106,10 @@ async function listSessionPhotos(code: string) {
     ({ cursor, hasMore } = page);
   }
 
-  if (blobs.length === 0) return [];
-
-  // Valid for the API's default of one hour. Pathnames number from 1, so a
-  // numeric compare keeps 10 after 9.
-  const token = await issueSignedToken({ pathname: "*", operations: ["get"] });
-  const pathnames = blobs
-    .map((blob) => blob.pathname)
-    .filter((pathname) => pathname.startsWith(prefix))
-    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
-
-  return Promise.all(
-    pathnames.map(async (pathname) => {
-      const { presignedUrl } = await presignUrl(token, {
-        operation: "get",
-        access: "private",
-        pathname,
-      });
-      return presignedUrl;
-    }),
-  );
+  // Pathnames number from 1, so a numeric compare keeps 10 after 9.
+  return blobs
+    .sort((a, b) => a.pathname.localeCompare(b.pathname, "en", { numeric: true }))
+    .map((blob) => blob.url);
 }
 
 /**

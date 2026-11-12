@@ -4,7 +4,7 @@ import { Download } from "lucide-react";
 // Browsers ignore `download` on cross-origin links, so photos hosted on Blob
 // ask its CDN for an attachment response instead (see the SDK's getDownloadUrl).
 function downloadHref(src: string) {
-  return src.startsWith("/") ? src : `${src}&download=1`;
+  return src.startsWith("/") ? src : `${src}?download=1`;
 }
 
 export function PhotoGrid({ photos }: { photos: string[] }) {
