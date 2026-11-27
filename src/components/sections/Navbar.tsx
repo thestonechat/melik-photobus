@@ -7,14 +7,16 @@ import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Button } from "@/components/ui/Button";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { key: "about", href: "#about" },
-  { key: "pictures", href: "#pictures" },
-  { key: "gallery", href: "#gallery" },
-  { key: "spin", href: "#spin" },
-  { key: "book", href: "#book" },
+  { key: "about", href: "/#about" },
+  { key: "pictures", href: "/#pictures" },
+  { key: "gallery", href: "/#gallery" },
+  { key: "spin", href: "/#spin" },
+  { key: "book", href: "/#book" },
+  { key: "company", href: "/company" },
 ] as const;
 
 export function Navbar() {
@@ -50,13 +52,13 @@ export function Navbar() {
 
         <div className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="rounded-full px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-primary hover:text-ink"
             >
               {t(link.key)}
-            </a>
+            </Link>
           ))}
           <LocaleSwitcher />
           <Button href="#book" size="sm" className="ml-3">
@@ -86,14 +88,14 @@ export function Navbar() {
           >
             <div className="flex flex-col gap-1 px-5 pb-5 pt-2">
               {links.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="rounded-xl px-4 py-3 font-semibold text-ink transition-colors hover:bg-primary"
                 >
                   {t(link.key)}
-                </a>
+                </Link>
               ))}
               <div className="mt-2 flex items-center justify-between gap-3">
                 <LocaleSwitcher />

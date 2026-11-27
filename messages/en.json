@@ -9,6 +9,7 @@
     "pictures": "Your Pictures",
     "book": "Book Now",
     "cta": "Book the Bus",
+    "company": "Company info",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "spin": "360 Spin"
@@ -101,7 +102,7 @@
       "address": "Where should the bus roll up to?",
       "eventType": "Tell us what you're celebrating.",
       "date": "Pick at least one date from the calendar.",
-      "send": "We couldn't send your request. Please try again, or email us at hello@photobus.ge."
+      "send": "We couldn't send your request. Please try again, or email us at giorgimelikishvili0@gmail.com."
     },
     "submitSingle": "Request this date",
     "submitRange": "Request these dates",
@@ -155,7 +156,8 @@
     "contact": "Get in touch",
     "follow": "Follow the bus",
     "followText": "Fresh photos and road updates from every event.",
-    "location": "Tbilisi, Georgia — rolling everywhere",
+    "company": "Company & policies",
+    "location": "13 ასურელი მამის ქუჩა",
     "rights": "© {year} Photograph. All rights reserved.",
     "madeWith": "Made with love in Georgia",
     "spin": "360 Spin"
@@ -186,6 +188,44 @@
         "title": "Get your video",
         "text": "A ready-to-post clip that makes your event look like a film."
       }
+    }
+  },
+  "company": {
+    "meta": {
+      "title": "Company information — Photograph",
+      "description": "About Photoevents.ge, our photography services, delivery, cancellation and refund policy, and privacy policy."
+    },
+    "eyebrow": "Company information",
+    "title": "About us & policies",
+    "intro": "These details describe our photography service, how orders are fulfilled and how customer information is handled.",
+    "back": "Back to home",
+    "about": {
+      "title": "About us",
+      "text": "Photoevents.ge is a photography services platform that offers photo shooting and printing services for different events and activities. Our goal is to provide customers with quality photos and comfortable service."
+    },
+    "contact": {
+      "title": "Contact",
+      "website": "Website"
+    },
+    "services": {
+      "title": "Products and services",
+      "text": "Our main activity is photography services — taking photos and printing them. Customers can purchase photo packages and use our photography services."
+    },
+    "delivery": {
+      "title": "Delivery of products and services",
+      "text": "The service is provided directly to the customer by taking and printing photos. Printed photos are handed to the customer on site, during the service."
+    },
+    "cancellation": {
+      "title": "Cancellation, returns and refunds",
+      "text": "If the service cannot be provided because of our fault, or a technical fault occurs, please contact us to resolve the issue. A refund or a repeat service is considered on a case-by-case basis."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "text": "Customer personal information is processed only for providing the service and administering the order. Bank card data is processed through the secure payment system of a bank in Georgia. We do not store customer card details."
+    },
+    "other": {
+      "title": "Other products and services",
+      "text": "At this stage, our main activity is photography services — taking photos and printing them."
     }
   }
 }

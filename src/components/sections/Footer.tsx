@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { Link } from "@/i18n/navigation";
 
 function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -37,11 +38,12 @@ function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
 }
 
 const explore = [
-  { key: "about", href: "#about" },
-  { key: "pictures", href: "#pictures" },
-  { key: "gallery", href: "#gallery" },
-  { key: "spin", href: "#spin" },
-  { key: "book", href: "#book" },
+  { key: "about", href: "/#about" },
+  { key: "pictures", href: "/#pictures" },
+  { key: "gallery", href: "/#gallery" },
+  { key: "spin", href: "/#spin" },
+  { key: "book", href: "/#book" },
+  { key: "company", href: "/company" },
 ] as const;
 
 export async function Footer() {
@@ -76,12 +78,12 @@ export async function Footer() {
           <ul className="mt-4 space-y-2.5">
             {explore.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   className="text-sm font-semibold text-white/80 transition-colors hover:text-primary"
                 >
                   {t(item.key)}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -95,19 +97,19 @@ export async function Footer() {
             <li className="flex items-center gap-2.5">
               <Mail className="h-4 w-4 text-primary" />
               <a
-                href="mailto:hello@photobus.ge"
+                href="mailto:giorgimelikishvili0@gmail.com"
                 className="transition-colors hover:text-primary"
               >
-                hello@photobus.ge
+                giorgimelikishvili0@gmail.com
               </a>
             </li>
             <li className="flex items-center gap-2.5">
               <Phone className="h-4 w-4 text-primary" />
               <a
-                href="tel:+995000000000"
+                href="tel:+995522224204"
                 className="transition-colors hover:text-primary"
               >
-                +995 000 00 00 00
+                522-224-204
               </a>
             </li>
             <li className="flex items-center gap-2.5">
