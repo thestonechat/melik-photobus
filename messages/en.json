@@ -211,6 +211,10 @@
       "title": "Products and services",
       "text": "Our main activity is photography services — taking photos and printing them. Customers can purchase photo packages and use our photography services."
     },
+    "price": {
+      "title": "Product and service prices",
+      "text": "Prices are quoted per event, based on the date, venue and service you choose. Send us those details through the booking form and we'll reply with availability and a price. No payment is taken when the request is submitted."
+    },
     "delivery": {
       "title": "Delivery of products and services",
       "text": "The service is provided directly to the customer by taking and printing photos. Printed photos are handed to the customer on site, during the service."
@@ -226,6 +230,10 @@
     "other": {
       "title": "Other products and services",
       "text": "At this stage, our main activity is photography services — taking photos and printing them."
+    },
+    "rules": {
+      "title": "Other rules customers should know",
+      "text": "A booking request is not a payment. We confirm availability and send the price by email within 24 hours. To find photos from an event, use the code printed on your photo strip or sent to the host by email. For any order question, contact us using the details above."
     }
   }
 }

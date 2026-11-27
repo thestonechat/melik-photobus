@@ -36,6 +36,7 @@ export default async function CompanyPage({
   const sections = [
     { id: "about", title: t("about.title"), text: t("about.text") },
     { id: "services", title: t("services.title"), text: t("services.text") },
+    { id: "price", title: t("price.title"), text: t("price.text") },
     { id: "delivery", title: t("delivery.title"), text: t("delivery.text") },
     {
       id: "cancellation",
@@ -44,6 +45,7 @@ export default async function CompanyPage({
     },
     { id: "privacy", title: t("privacy.title"), text: t("privacy.text") },
     { id: "other", title: t("other.title"), text: t("other.text") },
+    { id: "rules", title: t("rules.title"), text: t("rules.text") },
   ];
 
   return (
