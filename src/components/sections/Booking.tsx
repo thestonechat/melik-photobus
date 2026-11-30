@@ -261,9 +261,14 @@ export function Booking() {
                   onSubmit={handleSubmit}
                   className="rounded-[2rem] border-2 border-ink bg-primary-faint p-7 shadow-[6px_6px_0_0_var(--color-ink)] sm:p-9"
                 >
-                  <h3 className="font-display text-xl font-bold text-ink">
-                    {t("detailsTitle")}
-                  </h3>
+                  <div className="flex items-center justify-between gap-4">
+                    <h3 className="font-display text-xl font-bold text-ink">
+                      {t("detailsTitle")}
+                    </h3>
+                    <span className="rounded-full border-2 border-ink bg-primary px-3 py-1 text-sm font-bold text-ink">
+                      {t("price")}
+                    </span>
+                  </div>
                   <p className="mt-1 text-sm text-ink-muted">
                     {t("requiredHint")}
                   </p>
