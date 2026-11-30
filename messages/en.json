@@ -78,7 +78,7 @@
     "footerNote": "Been to one of our events? Tag us — we love resharing guest photos."
   },
   "booking": {
-    "price": "$10",
+    "price": "10 GEL",
     "eyebrow": "Book now",
     "title1": "Reserve the bus",
     "title2": "for your",
@@ -214,7 +214,7 @@
     },
     "price": {
       "title": "Product and service prices",
-      "text": "Our photo service costs $10. Send us your date, venue and service through the booking form and we'll reply with availability. No payment is taken when the request is submitted."
+      "text": "Our photo service costs 10 GEL. Send us your date, venue and service through the booking form and we'll reply with availability. No payment is taken when the request is submitted."
     },
     "delivery": {
       "title": "Delivery of products and services",
