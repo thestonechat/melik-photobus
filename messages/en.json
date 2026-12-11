@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Photograph — Photo Booth on Wheels",
-    "description": "A photo booth on wheels that comes to your wedding, birthday or corporate event. Step inside, smile and take home a printed photo."
+    "description": "A photo booth on wheels that comes to your wedding, birthday or corporate event anywhere in Georgia."
   },
   "nav": {
     "about": "About",
@@ -55,8 +55,8 @@
     },
     "stats": {
       "map": {
-        "value": "We come to you",
-        "label": "Right to your venue"
+        "value": "All of Georgia",
+        "label": "We travel to every region"
       },
       "studio": {
         "value": "Studio on wheels",
@@ -164,7 +164,7 @@
     "guestNotFoundHint": "If you've only just taken them, give it a moment and refresh this page."
   },
   "footer": {
-    "blurb": "A photo booth on wheels for weddings, birthdays and corporate events.",
+    "blurb": "A photo booth on wheels for weddings, birthdays and corporate events all over Georgia.",
     "exploreTitle": "Explore",
     "about": "About the bus",
     "gallery": "Gallery",
