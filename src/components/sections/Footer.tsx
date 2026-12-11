@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { contactEmail, contactPhones } from "@/data/contact";
+import { SectionLink } from "@/components/ui/SectionLink";
 import { Link } from "@/i18n/navigation";
 
 function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -46,6 +48,9 @@ const explore = [
   { key: "company", href: "/company" },
 ] as const;
 
+const exploreLinkStyles =
+  "text-sm font-semibold text-white/80 transition-colors hover:text-primary";
+
 export async function Footer() {
   const t = await getTranslations("footer");
 
@@ -58,14 +63,14 @@ export async function Footer() {
 
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <a href="#top" className="flex items-center gap-2.5">
+          <SectionLink href="/#top" className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-paper bg-primary shadow-[2px_2px_0_0_var(--color-ink)]">
               <BrandMark fg="var(--color-ink)" bg="var(--color-primary)" className="h-7 w-7" />
             </span>
             <span className="font-display text-xl font-bold tracking-tight text-paper">
               Photograph
             </span>
-          </a>
+          </SectionLink>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
             {t("blurb")}
           </p>
@@ -78,12 +83,15 @@ export async function Footer() {
           <ul className="mt-4 space-y-2.5">
             {explore.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-sm font-semibold text-white/80 transition-colors hover:text-primary"
-                >
-                  {t(item.key)}
-                </Link>
+                {item.href === "/company" ? (
+                  <Link href={item.href} className={exploreLinkStyles}>
+                    {t(item.key)}
+                  </Link>
+                ) : (
+                  <SectionLink href={item.href} className={exploreLinkStyles}>
+                    {t(item.key)}
+                  </SectionLink>
+                )}
               </li>
             ))}
           </ul>
@@ -96,22 +104,18 @@ export async function Footer() {
           <ul className="mt-4 space-y-3 text-sm font-semibold text-white/80">
             <li className="flex items-center gap-2.5">
               <Mail className="h-4 w-4 text-primary" />
-              <a
-                href="mailto:giorgimelikishvili0@gmail.com"
-                className="transition-colors hover:text-primary"
-              >
-                giorgimelikishvili0@gmail.com
+              <a href={`mailto:${contactEmail}`} className="transition-colors hover:text-primary">
+                {contactEmail}
               </a>
             </li>
-            <li className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 text-primary" />
-              <a
-                href="tel:+995522224204"
-                className="transition-colors hover:text-primary"
-              >
-                522-224-204
-              </a>
-            </li>
+            {contactPhones.map((phone) => (
+              <li key={phone.tel} className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 text-primary" />
+                <a href={`tel:${phone.tel}`} className="transition-colors hover:text-primary">
+                  {phone.display}
+                </a>
+              </li>
+            ))}
             <li className="flex items-center gap-2.5">
               <MapPin className="h-4 w-4 text-primary" />
               {t("location")}

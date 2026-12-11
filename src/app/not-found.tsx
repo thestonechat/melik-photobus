@@ -9,7 +9,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-4 text-lg text-ink-faint">Page not found</p>
         <Link
-          href="/en"
+          href="/ka"
           className="mt-8 inline-block rounded-full border-2 border-ink bg-primary px-6 py-3 text-sm font-bold text-ink shadow-[4px_4px_0_0_var(--color-ink)] transition-all hover:-translate-y-0.5"
         >
           Go home

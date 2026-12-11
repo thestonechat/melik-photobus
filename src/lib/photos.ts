@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import {
+  del,
   issueSignedToken,
   list,
   presignUrl,
@@ -94,8 +95,8 @@ export async function createPhotoSession(contentTypes: PhotoContentType[]) {
   }
 }
 
-async function listSessionPhotos(code: string) {
-  const prefix = `sessions/${code}/`;
+/** Every blob under a prefix, following list() pagination. */
+export async function listAllBlobs(prefix: string) {
   const blobs: ListBlobResultBlob[] = [];
   let cursor: string | undefined;
   let hasMore = true;
@@ -105,11 +106,17 @@ async function listSessionPhotos(code: string) {
     blobs.push(...page.blobs);
     ({ cursor, hasMore } = page);
   }
+  return blobs;
+}
 
-  // Pathnames number from 1, so a numeric compare keeps 10 after 9.
-  return blobs
-    .sort((a, b) => a.pathname.localeCompare(b.pathname, "en", { numeric: true }))
-    .map((blob) => blob.url);
+// Pathnames number from 1, so a numeric compare keeps 10 after 9.
+function byShotOrder(a: ListBlobResultBlob, b: ListBlobResultBlob) {
+  return a.pathname.localeCompare(b.pathname, "en", { numeric: true });
+}
+
+async function listSessionPhotos(code: string) {
+  const blobs = await listAllBlobs(`sessions/${code}/`);
+  return blobs.sort(byShotOrder).map((blob) => blob.url);
 }
 
 /**
@@ -117,8 +124,11 @@ async function listSessionPhotos(code: string) {
  * photos, null when storage is unavailable.
  */
 export async function getPhotos(code: string): Promise<string[] | null> {
-  const demoPhotos = pictureManifest[code];
-  if (demoPhotos) return demoPhotos;
+  return pictureManifest[code] ?? getSessionPhotos(code);
+}
+
+/** Like getPhotos, but only booth sessions stored in Blob (no demo galleries). */
+export async function getSessionPhotos(code: string): Promise<string[] | null> {
   if (!CODE_PATTERN.test(code)) return [];
 
   try {
@@ -126,5 +136,52 @@ export async function getPhotos(code: string): Promise<string[] | null> {
   } catch (error) {
     console.error("Photo lookup failed:", error);
     return null;
+  }
+}
+
+export interface Gallery {
+  code: string;
+  photoCount: number;
+  firstUploadAt: string;
+  thumbnailUrl: string;
+}
+
+/** Every booth session in the store, newest first. Null when storage is unavailable. */
+export async function listGalleries(): Promise<Gallery[] | null> {
+  try {
+    const sessions = new Map<string, ListBlobResultBlob[]>();
+    for (const blob of await listAllBlobs("sessions/")) {
+      const code = blob.pathname.split("/")[1];
+      sessions.set(code, [...(sessions.get(code) ?? []), blob]);
+    }
+
+    return [...sessions]
+      .map(([code, blobs]) => ({
+        code,
+        photoCount: blobs.length,
+        firstUploadAt: new Date(
+          Math.min(...blobs.map((blob) => blob.uploadedAt.getTime())),
+        ).toISOString(),
+        thumbnailUrl: blobs.sort(byShotOrder)[0].url,
+      }))
+      .sort((a, b) => b.firstUploadAt.localeCompare(a.firstUploadAt));
+  } catch (error) {
+    console.error("Gallery listing failed:", error);
+    return null;
+  }
+}
+
+/** Deletes every photo of a session. Returns false when nothing could be deleted. */
+export async function deleteGallery(code: string) {
+  if (!CODE_PATTERN.test(code)) return false;
+
+  try {
+    const blobs = await listAllBlobs(`sessions/${code}/`);
+    if (blobs.length === 0) return false;
+    await del(blobs.map((blob) => blob.url));
+    return true;
+  } catch (error) {
+    console.error("Gallery deletion failed:", error);
+    return false;
   }
 }

@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/routing";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { LocaleSwitcher } from "@/components/ui/LocaleSwitcher";
 import { Footer } from "@/components/sections/Footer";
+import { contactEmail, contactPhones } from "@/data/contact";
 
 export async function generateMetadata({
   params,
@@ -92,19 +93,18 @@ export default async function CompanyPage({
           <ul className="mt-5 grid gap-4 text-sm font-semibold sm:grid-cols-2">
             <li className="flex items-start gap-2.5">
               <Mail className="mt-0.5 h-4 w-4 flex-none" />
-              <a
-                href="mailto:giorgimelikishvili0@gmail.com"
-                className="break-all underline underline-offset-2"
-              >
-                giorgimelikishvili0@gmail.com
+              <a href={`mailto:${contactEmail}`} className="break-all underline underline-offset-2">
+                {contactEmail}
               </a>
             </li>
-            <li className="flex items-start gap-2.5">
-              <Phone className="mt-0.5 h-4 w-4 flex-none" />
-              <a href="tel:+995522224204" className="underline underline-offset-2">
-                522-224-204
-              </a>
-            </li>
+            {contactPhones.map((phone) => (
+              <li key={phone.tel} className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 flex-none" />
+                <a href={`tel:${phone.tel}`} className="underline underline-offset-2">
+                  {phone.display}
+                </a>
+              </li>
+            ))}
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 flex-none" />
               <span>13 ასურელი მამის ქუჩა</span>

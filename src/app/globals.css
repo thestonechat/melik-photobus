@@ -106,6 +106,10 @@
   font-family: var(--font-sans);
 }
 
+.rdp-nav .rdp-chevron {
+  fill: var(--color-ink);
+}
+
 .rdp-month {
   background: var(--color-paper);
   border: 2px solid var(--color-ink);
@@ -151,7 +155,7 @@
 
 .rdp-button_previous:hover .rdp-chevron,
 .rdp-button_next:hover .rdp-chevron {
-  color: var(--color-primary);
+  fill: var(--color-primary);
 }
 
 .rdp-weekday {

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Photograph — Photo Booth on Wheels",
-    "description": "A classic photo booth on wheels that rolls up to your wedding, birthday, or office party anywhere in Georgia. Step inside, snap, and make memories."
+    "description": "A photo booth on wheels that comes to your wedding, birthday or corporate event. Step inside, smile and take home a printed photo."
   },
   "nav": {
     "about": "About",
@@ -9,7 +9,7 @@
     "pictures": "Your Pictures",
     "book": "Book Now",
     "cta": "Book the Bus",
-    "company": "Company info",
+    "company": "About us",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "spin": "360 Spin"
@@ -24,9 +24,9 @@
     "eyebrow": "Photo booth on wheels",
     "title1": "Your party,",
     "title2": "on wheels.",
-    "subtitle": "Photograph rolls up to weddings, birthdays, and office parties anywhere in Georgia. Step inside the booth — the camera's always ready.",
-    "ctaBook": "Book Your Date",
-    "ctaBus": "Meet the Bus",
+    "subtitle": "Our photo bus comes to your wedding, birthday or corporate event. Step inside and smile — the camera's ready.",
+    "ctaBook": "Book now",
+    "ctaBus": "Learn more",
     "ctaPictures": "Been to one of our events? Find your photos",
     "busHintOpen": "Tap the bus to peek inside",
     "busHintClose": "Tap again to close it"
@@ -34,46 +34,46 @@
   "about": {
     "eyebrow": "About the bus",
     "title1": "A photo studio",
-    "title2": "that drives to",
-    "accent": "you.",
-    "description": "Photograph is a classic step-in photo booth on wheels, wrapped in yellow and white. Our crew brings a fully-equipped studio to your doorstep and turns a moment into a memory.",
+    "title2": "that comes",
+    "accent": "to you.",
+    "description": "Our yellow-and-white bus is a fully equipped photo studio on wheels. We drive to your venue, set up the booth and print your guests' photos on the spot.",
     "weddings": {
       "title": "Weddings",
-      "text": "First-dance portraits, family shots, and guest-book magic — right off the dance floor."
+      "text": "Family and friends, candid shots between dances — a keepsake your guests take home."
     },
     "birthdays": {
       "title": "Birthdays",
-      "text": "Cake, confetti, and candid snaps. The booth that turns your guests into stars."
+      "text": "Cake, balloons and silly poses. A booth where every guest is the star."
     },
     "corporate": {
       "title": "Corporate Events",
-      "text": "Team days, launches, retreats. Give your people a photo moment they'll talk about."
+      "text": "Team days, launches and conferences. A photo moment your team will remember."
     },
     "festivals": {
       "title": "Festivals & More",
-      "text": "Street fairs, concerts, school events — we park up wherever the good times are."
+      "text": "Street fairs, concerts, school events — we park wherever the party is."
     },
     "stats": {
       "map": {
-        "value": "All of Georgia",
-        "label": "From Tbilisi to Batumi"
+        "value": "We come to you",
+        "label": "Right to your venue"
       },
       "studio": {
         "value": "Studio on wheels",
         "label": "Set up in minutes"
       },
       "keepsakes": {
-        "value": "Instant keepsakes",
-        "label": "A printed souvenir, every time"
+        "value": "Instant prints",
+        "label": "A printed photo, on the spot"
       }
     }
   },
   "gallery": {
-    "eyebrow": "Past events",
-    "title1": "Good times,",
+    "eyebrow": "Events",
+    "title1": "The best moments,",
     "title2": "in",
     "accent": "frames.",
-    "description": "We just hit the road — fresh photos from every event will land here soon. This is where the good times get posted.",
+    "description": "We've only just hit the road — photos from our events will appear here soon.",
     "placeholderTitle": "Your event could be here",
     "footerNote": "Been to one of our events? Tag us — we love resharing guest photos."
   },
@@ -90,20 +90,35 @@
     "email": "Email",
     "address": "Venue / address",
     "eventType": "What's the occasion?",
+    "phone": "Phone",
+    "optional": "(optional)",
     "namePlaceholder": "Nino Beridze",
     "emailPlaceholder": "nino@example.com",
+    "phonePlaceholder": "+995 5XX XX XX XX",
     "addressPlaceholder": "12 Abano St, Tbilisi",
-    "eventPlaceholder": "Wedding, birthday, office party...",
     "prevMonth": "Previous month",
     "nextMonth": "Next month",
+    "occasion": {
+      "hint": "Pick one or more.",
+      "wedding": "Wedding",
+      "birthday": "Birthday",
+      "corporate": "Corporate event",
+      "festival": "Festival",
+      "other": "Other",
+      "otherLabel": "Your occasion",
+      "otherPlaceholder": "e.g. graduation, christening"
+    },
     "errors": {
+      "services": "Choose at least one service.",
       "name": "Please tell us your name.",
       "email": "We need an email to confirm your booking.",
       "emailInvalid": "That email doesn't look right.",
-      "address": "Where should the bus roll up to?",
-      "eventType": "Tell us what you're celebrating.",
+      "phoneInvalid": "That phone number doesn't look right.",
+      "address": "Where should we come?",
+      "occasions": "Pick at least one occasion.",
+      "otherOccasion": "Tell us what you're celebrating.",
       "date": "Pick at least one date from the calendar.",
-      "send": "We couldn't send your request. Please try again, or email us at giorgimelikishvili0@gmail.com."
+      "send": "We couldn't send your request. Please try again in a moment, or reach us using the contacts at the bottom of the page."
     },
     "submitSingle": "Request this date",
     "submitRange": "Request these dates",
@@ -121,6 +136,7 @@
     },
     "service": {
       "label": "What would you like?",
+      "hint": "Choose one or both.",
       "bus": "Photo bus",
       "spin": "360 Spin"
     },
@@ -148,7 +164,7 @@
     "guestNotFoundHint": "If you've only just taken them, give it a moment and refresh this page."
   },
   "footer": {
-    "blurb": "A classic photo booth on wheels, serving celebrations across Georgia — from Tbilisi to the coast.",
+    "blurb": "A photo booth on wheels for weddings, birthdays and corporate events.",
     "exploreTitle": "Explore",
     "about": "About the bus",
     "gallery": "Gallery",
@@ -157,7 +173,7 @@
     "contact": "Get in touch",
     "follow": "Follow the bus",
     "followText": "Fresh photos and road updates from every event.",
-    "company": "Company & policies",
+    "company": "About us",
     "location": "13 ასურელი მამის ქუჩა",
     "rights": "© {year} Photograph. All rights reserved.",
     "madeWith": "Made with love in Georgia",
@@ -169,8 +185,8 @@
   "spin": {
     "eyebrow": "360 Spin",
     "title1": "Step on.",
-    "title2": "We orbit you.",
-    "description": "Our 360 video platform: stand on it, and a camera sweeps around you to record a slow-motion clip made for sharing. Rent it for your event.",
+    "title2": "The camera circles you.",
+    "description": "Stand on our 360 platform and a camera sweeps around you, recording a slow-motion clip you'll want to share right away. Rent it for your event.",
     "cta": "Request a price",
     "priceHint": "Send us your date and venue and we'll reply with a price.",
     "badge": "Step on · Spin · Share · ",
@@ -193,11 +209,11 @@
   },
   "company": {
     "meta": {
-      "title": "Company information — Photograph",
+      "title": "About us — Photograph",
       "description": "About Photoevents.ge, our photography services, delivery, cancellation and refund policy, and privacy policy."
     },
-    "eyebrow": "Company information",
-    "title": "About us & policies",
+    "eyebrow": "About us",
+    "title": "Company & policies",
     "intro": "These details describe our photography service, how orders are fulfilled and how customer information is handled.",
     "back": "Back to home",
     "about": {
@@ -235,6 +251,69 @@
     "rules": {
       "title": "Other rules customers should know",
       "text": "A booking request is not a payment. We confirm availability and send the price by email within 24 hours. To find photos from an event, use the code printed on your photo strip or sent to the host by email. For any order question, contact us using the details above."
+    }
+  },
+  "admin": {
+    "metaTitle": "Admin",
+    "nav": {
+      "label": "Admin sections",
+      "overview": "Overview",
+      "bookings": "Bookings",
+      "galleries": "Galleries"
+    },
+    "logout": "Log out",
+    "login": {
+      "title": "Admin sign in",
+      "password": "Password",
+      "submit": "Sign in",
+      "invalid": "Wrong password.",
+      "disabled": "The admin panel is turned off. Set ADMIN_PASSWORD to turn it on."
+    },
+    "storageError": "Couldn't reach storage. Please try again in a moment.",
+    "overview": {
+      "bookings": "Bookings",
+      "newBookings": "New bookings",
+      "galleries": "Galleries",
+      "photos": "Photos",
+      "recent": "Recent bookings",
+      "viewAll": "View all"
+    },
+    "bookings": {
+      "empty": "No bookings yet.",
+      "dates": "Dates",
+      "email": "Email",
+      "phone": "Phone",
+      "venue": "Venue",
+      "occasion": "Occasion",
+      "received": "Received {time}"
+    },
+    "services": {
+      "bus": "Photo bus",
+      "spin": "360 Spin"
+    },
+    "status": {
+      "label": "Status",
+      "new": "New",
+      "contacted": "Contacted",
+      "done": "Done",
+      "failed": "Couldn't change the status. Please try again."
+    },
+    "galleries": {
+      "empty": "No galleries yet.",
+      "photoCount": "{count, plural, one {# photo} other {# photos}}",
+      "firstUpload": "First upload {time}",
+      "guestPage": "Guest page",
+      "back": "All galleries",
+      "notFound": "This gallery doesn't exist.",
+      "delete": "Delete gallery"
+    },
+    "confirm": {
+      "delete": "Delete",
+      "yes": "Yes, delete",
+      "cancel": "Cancel",
+      "failed": "Couldn't delete. Please try again.",
+      "booking": "Delete this booking for good?",
+      "gallery": "Delete all {count} photos? Guests will lose access for good."
     }
   }
 }
