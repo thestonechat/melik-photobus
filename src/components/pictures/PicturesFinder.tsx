@@ -7,7 +7,7 @@ import { Camera, KeyRound, Loader2, Search } from "lucide-react";
 import { PhotoGrid } from "@/components/pictures/PhotoGrid";
 import { Button } from "@/components/ui/Button";
 
-type Status = "idle" | "loading" | "found" | "not-found" | "error";
+type Status = "idle" | "loading" | "found" | "not-found" | "expired" | "error";
 
 export function PicturesFinder() {
   const t = useTranslations("pictures");
@@ -30,7 +30,9 @@ export function PicturesFinder() {
         setPhotos(data.photos ?? []);
         setStatus(data.photos?.length ? "found" : "not-found");
       } else {
-        setStatus(res.status === 404 ? "not-found" : "error");
+        setStatus(
+          res.status === 404 ? "not-found" : res.status === 410 ? "expired" : "error",
+        );
       }
     } catch {
       setStatus("error");
@@ -129,6 +131,21 @@ export function PicturesFinder() {
                 {t("notFound")}
               </p>
               <p className="mt-2 text-sm text-ink/70">{t("notFoundHint")}</p>
+            </motion.div>
+          )}
+
+          {status === "expired" && (
+            <motion.div
+              key="expired"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="rounded-2xl border-2 border-ink bg-primary p-6 text-center shadow-[4px_4px_0_0_var(--color-ink)]"
+            >
+              <p className="font-display text-lg font-bold text-ink">
+                {t("expired")}
+              </p>
+              <p className="mt-2 text-sm text-ink/70">{t("expiredHint")}</p>
             </motion.div>
           )}
 
