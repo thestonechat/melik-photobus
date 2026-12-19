@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Camera } from "lucide-react";
 import { PhotoGrid } from "@/components/pictures/PhotoGrid";
 import type { Locale } from "@/i18n/routing";
-import { getPhotos, normalizeCode } from "@/lib/photos";
+import { lookupPhotos, normalizeCode } from "@/lib/photos";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -21,7 +21,15 @@ export default async function GuestPhotosPage({
   await connection();
 
   const t = await getTranslations("pictures");
-  const photos = await getPhotos(normalizeCode(code));
+  const format = await getFormatter();
+  const result = await lookupPhotos(normalizeCode(code));
+
+  const message =
+    result === null
+      ? { title: t("error"), hint: null }
+      : result.status === "expired"
+        ? { title: t("expired"), hint: t("expiredHint") }
+        : { title: t("notFound"), hint: t("guestNotFoundHint") };
 
   return (
     <main className="mx-auto min-h-svh max-w-3xl px-5 py-6 sm:px-8">
@@ -34,27 +42,33 @@ export default async function GuestPhotosPage({
         </span>
       </a>
 
-      {photos?.length ? (
+      {result?.status === "found" ? (
         <>
           <h1 className="mt-8 font-display text-3xl font-bold text-ink">
             {t("guestTitle")}
           </h1>
           <p className="mt-2 text-sm text-ink-muted">{t("guestHint")}</p>
-          <PhotoGrid photos={photos} />
+          {result.expiresAt && (
+            <p className="mt-1 text-sm text-ink-muted">
+              {t("guestExpires", {
+                date: format.dateTime(new Date(result.expiresAt), {
+                  dateStyle: "long",
+                  timeZone: "Asia/Tbilisi",
+                }),
+              })}
+            </p>
+          )}
+          <PhotoGrid photos={result.photos} />
         </>
       ) : (
         <div
           className={cn(
             "mt-8 rounded-2xl border-2 border-ink p-6 text-center shadow-[4px_4px_0_0_var(--color-ink)]",
-            photos ? "bg-primary" : "bg-white",
+            result ? "bg-primary" : "bg-white",
           )}
         >
-          <p className="font-display text-lg font-bold text-ink">
-            {photos ? t("notFound") : t("error")}
-          </p>
-          {photos && (
-            <p className="mt-2 text-sm text-ink/70">{t("guestNotFoundHint")}</p>
-          )}
+          <p className="font-display text-lg font-bold text-ink">{message.title}</p>
+          {message.hint && <p className="mt-2 text-sm text-ink/70">{message.hint}</p>}
         </div>
       )}
     </main>

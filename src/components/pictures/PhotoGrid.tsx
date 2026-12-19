@@ -1,10 +1,11 @@
 import { useTranslations } from "next-intl";
 import { Download } from "lucide-react";
 
-// Browsers ignore `download` on cross-origin links, so photos hosted on Blob
-// ask its CDN for an attachment response instead (see the SDK's getDownloadUrl).
+// Guests get booth photos from /api/photos/<CODE>/<n>, and the admin panel gets
+// raw Blob URLs: both answer ?download=1 with an attachment (browsers ignore
+// `download` on cross-origin links). Demo photos are static files.
 function downloadHref(src: string) {
-  return src.startsWith("/") ? src : `${src}?download=1`;
+  return src.startsWith("/") && !src.startsWith("/api/") ? src : `${src}?download=1`;
 }
 
 export function PhotoGrid({ photos }: { photos: string[] }) {

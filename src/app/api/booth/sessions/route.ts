@@ -1,6 +1,6 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { renderSVG } from "uqr";
+import { isBoothRequest } from "@/lib/bearerAuth";
 import {
   createPhotoSession,
   isPhotoContentType,
@@ -10,20 +10,6 @@ import {
 const MAX_FILES = 20;
 const MAX_BODY_LENGTH = 4096;
 const NO_STORE = { "Cache-Control": "private, no-store" };
-
-function sha256(value: string) {
-  return createHash("sha256").update(value).digest();
-}
-
-function isAuthorized(request: Request) {
-  const key = process.env.BOOTH_API_KEY;
-  if (!key) {
-    console.error("BOOTH_API_KEY is not set: rejecting booth requests");
-    return false;
-  }
-  const header = request.headers.get("authorization") ?? "";
-  return timingSafeEqual(sha256(header), sha256(`Bearer ${key}`));
-}
 
 function parseContentTypes(body: string): PhotoContentType[] | null {
   let parsed: unknown;
@@ -49,7 +35,7 @@ function errorResponse(error: string, status: number, headers?: HeadersInit) {
 }
 
 export async function POST(request: Request) {
-  if (!isAuthorized(request)) {
+  if (!isBoothRequest(request)) {
     return errorResponse("unauthorized", 401, {
       "WWW-Authenticate": "Bearer",
     });

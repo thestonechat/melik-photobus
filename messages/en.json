@@ -161,7 +161,10 @@
     "photoAlt": "Photo {n}",
     "guestTitle": "Your photos are ready",
     "guestHint": "Tap Download to save them to your phone.",
-    "guestNotFoundHint": "If you've only just taken them, give it a moment and refresh this page."
+    "guestNotFoundHint": "If you've only just taken them, give it a moment and refresh this page.",
+    "guestExpires": "Photos are kept for 30 days, until {date}. Download the ones you want to keep.",
+    "expired": "These photos have expired.",
+    "expiredHint": "We keep photos for 30 days after the event, and then delete them."
   },
   "footer": {
     "blurb": "A photo booth on wheels for weddings, birthdays and corporate events all over Georgia.",
