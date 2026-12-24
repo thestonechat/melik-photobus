@@ -33,6 +33,7 @@ export default async function CompanyPage({
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("company");
+  const tFooter = await getTranslations("footer");
 
   const sections = [
     { id: "about", title: t("about.title"), text: t("about.text") },
@@ -107,7 +108,7 @@ export default async function CompanyPage({
             ))}
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 flex-none" />
-              <span>13 ასურელი მამის ქუჩა</span>
+              <span>{tFooter("location")}</span>
             </li>
             <li className="flex items-start gap-2.5">
               <span className="mt-0.5 font-bold">{t("contact.website")}</span>
